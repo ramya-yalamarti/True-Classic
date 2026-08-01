@@ -560,7 +560,7 @@
           h(KpiCard, { label: 'Projected NC-CPA', value: money(o.summary.projected_nc_cpa), sub: 'From ' + money(o.summary.current_nc_cpa) }),
           h(KpiCard, { label: 'Budget Preserved', value: money(o.summary.proposed_budget), sub: 'Expected spend ' + money(o.summary.current_spend) + ' → ' + money(o.summary.projected_spend) }),
           h(KpiCard, { label: 'Prospecting Share', value: pct(o.summary.prospecting_share), sub: 'Minimum ' + pct(p.min_prospecting_share) }),
-          h(KpiCard, { label: 'Frozen Curves', value: number(o.summary.frozen_campaign_count, 0), sub: 'Unidentified campaigns are not optimized' })
+          h(KpiCard, { label: 'Frozen Campaigns', value: number(o.summary.frozen_campaign_count, 0), sub: 'Left at current budget — unidentified curve, or no safe increment inside the tested range' })
         ),
         h('div', { className: 'grid two section' },
           h('div', { className: 'card' }, h('h3', null, 'Constraint checks'), Object.keys(o.constraints).map(function (key) { return h(MetricRow, { key: key, label: key.replace(/_/g, ' '), value: h(Pill, { kind: o.constraints[key] ? 'good' : 'bad' }, o.constraints[key] ? 'PASS' : 'REVIEW') }); })),

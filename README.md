@@ -89,7 +89,7 @@ A curve is rejected when spend CV is below 15% or fewer than 30 observations are
 
 ### Optimization
 
-The decision variable is **configured daily budget**. Expected spend remains a modeled outcome derived from recent utilization. Campaigns with unidentified curves are frozen. Recommended spend cannot exceed the historically observed range, and high-inventory-risk products cannot receive incremental demand.
+The decision variable is **configured daily budget**. Expected spend remains a modeled outcome derived from recent utilization. A campaign is frozen at its current budget for either of two reasons: its curve did not identify, or no allocation increment fits inside its observed spend range. Recommended spend is clamped to stay within that observed range at **both** ends — the optimizer will not extrapolate above the highest tested spend or below the lowest — and high-inventory-risk products cannot receive incremental demand.
 
 The allocator maximizes incremental paid-attributed revenue over discrete budget increments while preserving the configured-budget envelope. Final checks cover true blended ROAS, NC-CPA, minimum prospecting share, inventory, maximum campaign change, and no unmeasured extrapolation.
 
@@ -161,7 +161,7 @@ See `docs/VALIDATION_REPORT.md` for measured curve recovery, planted-bias recove
 Ordered by what most limits the system's trustworthiness today, not by what is most interesting to build.
 
 1. **Replace synthetic data with live reads.** Meta Marketing API and Google Ads API connectors with per-platform auth, rate-limit handling, and incremental backfill into an immutable raw layer. Until the input is real, every downstream number is a demonstration rather than a measurement.
-2. **Earn the right to optimize frozen campaigns.** Two of eight campaigns fail curve identification because their spend never varied enough. The honest fix is deliberate budget experiments and geo-holdouts, plus experiment metadata so the fitter can distinguish a controlled test from ordinary drift — not a looser identification threshold.
+2. **Widen the range campaigns can safely move within.** On the bundled dataset all eight curves identify, but two campaigns are still frozen at their current budget because no allocation increment fits inside their observed spend range — the constraint is the narrowness of what has actually been tested, not the fit. The honest fix is deliberate budget experiments and geo-holdouts to widen that range, plus experiment metadata so the fitter can distinguish a controlled test from ordinary drift. Loosening the identification threshold or the extrapolation guard would only hide the problem.
 3. **Pool the curves hierarchically.** A Bayesian hierarchical model lets a low-variation campaign borrow shape from similar campaigns on the same platform and SKU, shrinking uncertainty instead of freezing the campaign outright, and gives calibrated intervals rather than empirical residual bands.
 4. **Make execution safe rather than stubbed.** Idempotent writes against Meta and Google sandbox accounts, with rollback, retry semantics, role-based approval, and a retained audit trail. The payload contract already exists; what is missing is everything that makes a failed write recoverable.
 5. **Add Amazon Ads as the third platform.** A 14-day attribution window and TACOS as the efficiency metric break the current two-platform assumptions in useful ways, and exercise the schema-normalization layer against a genuinely different shape.
