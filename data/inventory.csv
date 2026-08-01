@@ -1,0 +1,5 @@
+canonical_sku,product_name,units_available,days_of_inventory,stockout_risk
+TEE-BLACK-M,Classic Crew Tee - Black / M,1820,24.0,LOW
+TEE-WHITE-L,Classic Crew Tee - White / L,760,11.0,MEDIUM
+BUNDLE-3PK-M,Three Pack Crew Tees / M,2450,31.0,LOW
+WOMENS-TEE-BLACK-S,Women's Classic Tee - Black / S,210,5.0,HIGH

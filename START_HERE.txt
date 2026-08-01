@@ -1,0 +1,20 @@
+TRUE CLASSIC PAID MEDIA AI — START HERE
+
+1. Install Python 3.11 or newer.
+2. Windows: run.bat
+   macOS/Linux: ./run.sh
+3. Open http://localhost:8000
+4. Click “Load Demo Data”. This loads Meta, Google, Shopify, SKU, and inventory samples.
+5. Review the attribution gap on Overview and quality issues under Data Ingestion.
+6. Click “Run Forecast”.
+7. Open Budget Optimizer and review curve identification, observed spend range, and fitted recovery diagnostics before running allocation.
+8. Review, adjust, approve, or reject changes in Approval Center.
+9. Generate stubbed execution payloads.
+
+Run tests with:
+PYTHONPATH=backend pytest -q backend/tests/test_api.py
+
+Expected: 8 passed.
+
+Read README.md, docs/ARCHITECTURE.md, and docs/VALIDATION_REPORT.md for what is real,
+how it was validated, and how it would scale.

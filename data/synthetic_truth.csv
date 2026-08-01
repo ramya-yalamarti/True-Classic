@@ -1,0 +1,9 @@
+campaign_id,platform,reference_budget,base_roas_at_reference_budget,planted_vmax,planted_half_spend,planted_platform_bias
+M100,Meta,1200,3.55,10650.0,1800.0,1.13
+M101,Meta,800,4.45,8900.0,1200.0,1.13
+M102,Meta,1000,4.05,10125.0,1500.0,1.13
+M103,Meta,650,3.15,5118.75,975.0,1.13
+G200,Google,900,5.05,11362.5,1350.0,1.06
+G201,Google,350,6.35,5556.25,525.0,1.06
+G202,Google,750,4.8,9000.0,1125.0,1.06
+G203,Google,700,3.75,6562.5,1050.0,1.06

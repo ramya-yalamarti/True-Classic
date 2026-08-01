@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.db
+models/
+.DS_Store
+
+# Secrets - never commit. .env.example is the template that ships.
+.env
+.env.*
+!.env.example
+
+# Local tooling and generated artifacts
+.claude/
+screenshots/
+*.pptx
+*.pdf
